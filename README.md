@@ -2,7 +2,7 @@
 Coursework
 # How to Run This Submission (FilmList & JokesDatabase)
 
-This submission contains two PHP websites, each with its own database. Follow the steps below in order to run both.
+This submission contains two PHP websites, each with its own database. The database for each site is set up by running a few `.sql` files **in order**. Follow the steps below exactly.
 
 ## 1. Requirements
 
@@ -26,17 +26,22 @@ C:\xampp\htdocs\JokesDatabase\...
 
 (If they are placed inside a subfolder, e.g. `C:\xampp\htdocs\COMP1842\FilmList`, adjust the URLs in step 5 accordingly.)
 
-## 3. Create the database for FilmList
+## 3. Set up the database for FilmList (3 files, run in this order)
 
-1. Open a browser and go to `http://localhost/phpmyadmin`.
-2. Click the **SQL** tab at the top (no need to create a database first — the file does this for you).
-3. Open `FilmList\database\cw.sql` in Notepad, copy the entire content, and paste it into the SQL box.
-4. Click **Go**.
-5. Once it finishes, a database called **cw** should appear in the left sidebar with 4 tables: `contact`, `film`, `review`, `users`.
+Open `http://localhost/phpmyadmin`, click the **SQL** tab, and run each file below one at a time — open the file in Notepad, copy all its content, paste into the SQL box, click **Go**, then move to the next file.
 
-## 4. Create the database for JokesDatabase
+1. **`FilmList\database\cw.sql`** — creates the database `cw` and its original 4 tables (`contact`, `film`, `review`, `users`) with sample data.
+2. **`FilmList\database\migration_permissions.sql`** — updates the `review` table to link reviews to users by ID instead of by name (needed for the permissions feature).
+3. **`FilmList\database\migration_enhancement.sql`** — adds the `banned` column to `users` (needed for the ban/unban feature).
 
-Repeat step 3, using `JokesDatabase\database\ijdb.sql` instead. This creates the **ijdb** database with the tables `contact`, `jokes`, `category`, `users`.
+After all 3 have run, the `users` table should have a `banned` column and the `review` table should have a `userid` column (no more `reviewername` column).
+
+## 4. Set up the database for JokesDatabase (2 files, run in this order)
+
+Same process as above, in phpMyAdmin:
+
+1. **`JokesDatabase\database\ijdb.sql`** — creates the database `ijdb` and its original tables (`contact`, `jokes`, `category`, `users`) with sample data.
+2. **`JokesDatabase\database\migration_enhancement.sql`** — adds the `banned` column to `users` (needed for the ban/unban feature).
 
 ## 5. Open the websites
 
@@ -54,11 +59,17 @@ Repeat step 3, using `JokesDatabase\database\ijdb.sql` instead. This creates the
 
 Log in with the **Admin** account to see the management pages (manage users, ban/unban, manage films/jokes, manage contact messages).
 
-## 7. If the SQL import fails
+## 7. If an import step fails
 
-- **"Table ... already exists"**: the database already has tables from a previous import. In phpMyAdmin, drop the `cw` (or `ijdb`) database first, then import again from scratch.
-- **"No database selected"**: the `USE` statement is missing at the top of the SQL file. Let the student know so they can resend the corrected file.
-- **Foreign key related errors**: let the student know — the SQL file may be missing the line that disables foreign key checks during import.
+- **"Table ... already exists"**: you ran `cw.sql` (or `ijdb.sql`) more than once. Drop the `cw` (or `ijdb`) database in phpMyAdmin and start again from step 3/4, file 1.
+- **"Duplicate column name"**: a migration file was run twice (e.g. `migration_enhancement.sql` ran before and the `banned` column already exists). This is safe to ignore if the column is already there — just continue to the next file.
+- **"Unknown column ... banned"** when opening the Manage Users page: `migration_enhancement.sql` for that site hasn't been run yet. Go back and run it.
+- Make sure the 3 (or 2) files are run **in the order listed above** — running a migration before the base file will fail because the table it changes doesn't exist yet.
+
+## 8. Notes
+
+- Both sites share an `images/` folder for film posters / meme images; if images don't show up, check that the `images` folder was copied in full.
+- Whenever someone changes a password or other data through the website, the submitted `.sql` files do **not** update automatically — they are a snapshot of the data at the time of submission.
 
 ## 8. Notes
 
