@@ -52,10 +52,10 @@ Same process as above, in phpMyAdmin:
 
 | Site | Role | Username | Password |
 |---|---|---|---|
-| FilmList | Admin | `admin` | ___________ |
-| FilmList | User | `cat` | ___________ |
-| JokesDatabase | Admin | `admin` | ___________ |
-| JokesDatabase | User | `cat` | ___________ |
+| FilmList | Admin | `admin` | 123 |
+| FilmList | User | `cat` | 123 |
+| IJDB | Admin | `admin` | admin123 |
+| IJDB | User | `cat` | cat123 |
 
 Log in with the **Admin** account to see the management pages (manage users, ban/unban, manage films/jokes, manage contact messages).
 
